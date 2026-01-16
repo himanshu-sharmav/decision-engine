@@ -1,0 +1,58 @@
+{
+  "version": "1.0",
+  "rules": [
+    {
+      "rule_id": "kyc_required",
+      "description": "KYC verification is required",
+      "condition": "kyc_verified == False",
+      "weight": 0.0,
+      "hard_reject": true,
+      "enabled": true
+    },
+    {
+      "rule_id": "age_minimum",
+      "description": "User must be at least 18 years old",
+      "condition": "age < 18",
+      "weight": 0.0,
+      "hard_reject": true,
+      "enabled": true
+    },
+    {
+      "rule_id": "account_maturity",
+      "description": "Account is mature (90+ days)",
+      "condition": "account_age_days >= 90",
+      "weight": 0.3,
+      "hard_reject": false,
+      "enabled": true
+    },
+    {
+      "rule_id": "high_volume",
+      "description": "High monthly transaction volume",
+      "condition": "monthly_volume >= 10000",
+      "weight": 0.2,
+      "hard_reject": false,
+      "enabled": true
+    },
+    {
+      "rule_id": "trusted_country",
+      "description": "User from trusted country",
+      "condition": "country in ['US', 'GB', 'CA', 'AU', 'DE', 'FR']",
+      "weight": 0.15,
+      "hard_reject": false,
+      "enabled": true
+    },
+    {
+      "rule_id": "established_user",
+      "description": "Established user with good history",
+      "condition": "account_age_days >= 365 and kyc_verified == True",
+      "weight": 0.25,
+      "hard_reject": false,
+      "enabled": true
+    }
+  ],
+  "decision_thresholds": {
+    "approve_threshold": 0.7,
+    "reject_threshold": 0.3,
+    "default_score": 0.5
+  }
+}
